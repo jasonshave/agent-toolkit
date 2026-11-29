@@ -1,11 +1,11 @@
 ---
-name: ship
+name: shipit
 description: "Implement and ship a requested feature or fix through a locally verified pull request, enable auto-merge, resolve CI failures and conflicts, and verify the merge. Use when asked to ship work or take a change through to merged."
 ---
 
 Read [host execution guidance](references/host-runtime.md) before running this workflow.
 
-# Ship
+# Shipit
 
 Take the requested change through a merged PR. Invoking this workflow authorizes the branch, commit,
 push, PR and auto-merge for that task, within the user's constraints and repository rules.

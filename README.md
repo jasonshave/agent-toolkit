@@ -66,7 +66,7 @@ links. It does not vendor, rewrite or update third-party content.
 Choose specific hosts or skills:
 
 ```sh
-node scripts/install.mjs install --agents codex,copilot,grok --skills prune-tests,ship
+node scripts/install.mjs install --agents codex,copilot,grok --skills prune-tests,shipit
 node scripts/install.mjs install --agents cursor,gemini,opencode
 node scripts/install.mjs install --scope project --project /path/to/project --agents copilot
 node scripts/install.mjs install --home /path/to/test-home --dry-run
@@ -108,6 +108,19 @@ Marketplace installs pick up the consolidation with a plugin update.
 node scripts/install.mjs uninstall --skills parallel-plan,parallel-orchestrate --archive-originals
 ```
 
+Version 2.2 renames `ship` to `shipit` to avoid Claude Code's bundled `/ship`. For an existing
+direct installation, install the new skill before retiring the old one so its shared worker stays
+installed. Use your original scope and host options with both commands:
+
+```sh
+node scripts/install.mjs install --skills shipit
+node scripts/install.mjs uninstall --skills ship --archive-originals
+```
+
+If your installation uses links to this checkout, retain `--mode link` on the install command.
+Marketplace users should update the plugin. No toolkit `/ship` alias is retained.
+See [why shipit is retained](docs/shipit.md) for the comparison with Claude Ship.
+
 ## Marketplaces for other assistants
 
 Use **either** direct installation **or** the plugin for a given host, to avoid duplicate entries.
@@ -144,7 +157,7 @@ option when using several hosts on one machine. See [host support](docs/hosts.md
 | `orchestrate` | Plan and delegate work in isolated worktrees, then ship one combined PR or one PR per worker |
 | `prune-tests` | Classify low-value tests, prove safe removals and ship measured cleanup |
 | `security-review` | Verify security boundaries and file actionable, evidenced findings |
-| `ship` | Implement and locally verify a change, own its PR through merge and cleanup |
+| `shipit` | Implement and locally verify a change, own its PR through merge and cleanup |
 
 Type `/jason-toolkit:orchestrate --help` in Claude Code or `$orchestrate --help` in Codex.
 Use `--one-pr` or `--per-worker-pr` to choose upfront. Otherwise the skill asks how to ship
