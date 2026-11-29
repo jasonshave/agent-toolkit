@@ -141,11 +141,13 @@ test('a late filesystem failure rolls back earlier copies and preserves original
   assert.equal(fs.readFileSync(path.join(destination, 'original'), 'utf8'), 'keep');
   assert.equal(fs.existsSync(path.join(options.home, '.agents/skills/prune-tests')), false);
 });
-test('removing a legacy orchestration skill retains the consolidated skill and its native worker', t => {
-  const options = fixture(t, ['--agents', 'claude', '--skills', 'orchestrate']);
+for (const [currentName, legacyName, role] of [
+  ['orchestrate', 'parallel-orchestrate', 'parallel-worker'],
+  ['shipit', 'ship', 'ship-pr'],
+]) test(`removing ${legacyName} retains ${currentName} and its native worker`, t => {
+  const options = fixture(t, ['--agents', 'claude', '--skills', currentName]);
   const receipt = install(options, quiet);
-  const worker = path.join(options.home, '.claude/agents/parallel-worker.md');
-  const legacyName = 'parallel-orchestrate';
+  const worker = path.join(options.home, '.claude/agents', `${role}.md`);
   const installed = receipt.entries.find(entry => entry.kind === 'skill');
   const legacy = path.join(path.dirname(installed.destination), legacyName);
   fs.cpSync(installed.destination, legacy, { recursive: true });

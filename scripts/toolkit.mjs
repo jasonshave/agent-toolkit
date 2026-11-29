@@ -13,7 +13,7 @@ export const agentRoots = {
 export const projectRoots = { ...agentRoots, copilot: '.github/skills', grok: '.grok/skills', opencode: '.opencode/skills' };
 export const roleBundles = {
   'prune-tests': ['test-classifier', 'test-prover'], committee: ['committee-member', 'committee-member-web'],
-  ship: ['ship-pr'], orchestrate: ['parallel-worker'],
+  shipit: ['ship-pr'], orchestrate: ['parallel-worker'],
 };
 export function cliCommand(name) {
   if (process.platform === 'win32' && name === 'codex') {
